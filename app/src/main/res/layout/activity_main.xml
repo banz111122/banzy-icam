@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#000000">
+
+    <!-- Viewfinder Frame -->
+    <FrameLayout
+        android:id="@+id/previewContainer"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintTop_toBottomOf="@id/topBar"
+        app:layout_constraintBottom_toTopOf="@id/controlPanel"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <androidx.camera.view.PreviewView
+            android:id="@+id/viewFinder"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:implementationMode="compatible"
+            app:scaleType="fitCenter" />
+
+        <!-- iOS Shutter Blink & Screen Flash Overlay -->
+        <View
+            android:id="@+id/shutterOverlay"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="#000000"
+            android:alpha="0" />
+
+        <!-- Live Photo / Recording Indicator Pill -->
+        <TextView
+            android:id="@+id/statusPill"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|center_horizontal"
+            android:layout_marginTop="12dp"
+            android:background="#CCFFD60A"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="4dp"
+            android:text="LIVE"
+            android:textColor="#000000"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+    </FrameLayout>
+
+    <!-- iOS Style Top Control Bar -->
+    <LinearLayout
+        android:id="@+id/topBar"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:paddingHorizontal="8dp"
+        android:background="#000000"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <Button
+            android:id="@+id/btnFlash"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="36dp"
+            android:text="⚡ OFF"
+            android:textSize="10sp"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#1C1C1E"
+            android:layout_marginEnd="4dp"/>
+
+        <Button
+            android:id="@+id/btnLive"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="36dp"
+            android:text="◉ LIVE"
+            android:textSize="10sp"
+            android:textColor="#FFD60A"
+            android:backgroundTint="#1C1C1E"
+            android:layout_marginEnd="4dp"/>
+
+        <Button
+            android:id="@+id/btnStab"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="36dp"
+            android:text="🎥 STAB:ON"
+            android:textSize="10sp"
+            android:textColor="#30D158"
+            android:backgroundTint="#1C1C1E"
+            android:layout_marginEnd="4dp"/>
+
+        <Button
+            android:id="@+id/btnTone"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="36dp"
+            android:text="✨ iTONE"
+            android:textSize="10sp"
+            android:textColor="#FFD60A"
+            android:backgroundTint="#1C1C1E"/>
+    </LinearLayout>
+
+    <!-- Bottom Controls Container -->
+    <LinearLayout
+        android:id="@+id/controlPanel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:background="#000000"
+        android:paddingTop="8dp"
+        android:paddingBottom="24dp"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <!-- iPhone Style Zoom Selector (0.6x / 1x / 2x) -->
+        <LinearLayout
+            android:id="@+id/zoomBar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:padding="4dp"
+            android:layout_marginBottom="10dp"
+            android:background="#1C1C1E">
+
+            <Button
+                android:id="@+id/btnZoomWide"
+                android:layout_width="52dp"
+                android:layout_height="34dp"
+                android:text="0.6"
+                android:textSize="11sp"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="#2C2C2E"/>
+
+            <Button
+                android:id="@+id/btnZoom1x"
+                android:layout_width="52dp"
+                android:layout_height="34dp"
+                android:text="1x"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:textColor="#FFD60A"
+                android:backgroundTint="#3A3A3C"
+                android:layout_marginHorizontal="6dp"/>
+
+            <Button
+                android:id="@+id/btnZoom2x"
+                android:layout_width="52dp"
+                android:layout_height="34dp"
+                android:text="2"
+                android:textSize="11sp"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="#2C2C2E"/>
+        </LinearLayout>
+
+        <!-- Mode Tabs -->
+        <LinearLayout
+            android:id="@+id/modeBar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="14dp">
+
+            <TextView
+                android:id="@+id/tabPhoto"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="FOTO"
+                android:textColor="#FFD60A"
+                android:textStyle="bold"
+                android:textSize="13sp"
+                android:letterSpacing="0.08"
+                android:paddingHorizontal="18dp"
+                android:paddingVertical="4dp"/>
+
+            <TextView
+                android:id="@+id/tabVideo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="VIDEO"
+                android:textColor="#8E8E93"
+                android:textStyle="bold"
+                android:textSize="13sp"
+                android:letterSpacing="0.08"
+                android:paddingHorizontal="18dp"
+                android:paddingVertical="4dp"/>
+        </LinearLayout>
+
+        <!-- Gallery - Shutter - Flip -->
+        <LinearLayout
+            android:id="@+id/bottomBar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center">
+
+            <Button
+                android:id="@+id/btnGallery"
+                android:layout_width="54dp"
+                android:layout_height="54dp"
+                android:text="GAL"
+                android:textSize="11sp"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="#1C1C1E"/>
+
+            <Button
+                android:id="@+id/btnShutter"
+                android:layout_width="76dp"
+                android:layout_height="76dp"
+                android:text="●"
+                android:textSize="26sp"
+                android:textColor="#000000"
+                android:backgroundTint="#FFFFFF"
+                android:layout_marginHorizontal="42dp"/>
+
+            <Button
+                android:id="@+id/btnFlip"
+                android:layout_width="54dp"
+                android:layout_height="54dp"
+                android:text="↻"
+                android:textSize="18sp"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="#1C1C1E"/>
+        </LinearLayout>
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
