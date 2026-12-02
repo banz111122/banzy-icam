@@ -277,7 +277,7 @@ class MainActivity : AppCompatActivity() {
             val cameraProvider = cameraProviderFuture.get()
 
             val previewBuilder = Preview.Builder()
-                .setTargetAspectRatio(AspectRatio.RATIO_4_3)
+                
 
             // Apply Hardware/Software Stabilization via Camera2 Interop
             if (isStabilizerEnabled) {
@@ -320,7 +320,7 @@ class MainActivity : AppCompatActivity() {
                 } else {
                     val imgBuilder = ImageCapture.Builder()
                         .setCaptureMode(ImageCapture.CAPTURE_MODE_MAXIMIZE_QUALITY)
-                        .setTargetAspectRatio(AspectRatio.RATIO_4_3)
+                        
                         .setFlashMode(
                             when (flashModeState) {
                                 1 -> ImageCapture.FLASH_MODE_AUTO
